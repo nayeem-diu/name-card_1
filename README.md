@@ -5,12 +5,12 @@ A responsive, animated personal introduction and digital business card built wit
 ## 🌐 Live Website
 
 <p align="center">
-  <a href="https://ahmednayeem.vercel.app/" target="_blank">
+  <a href="https://ahmednayeem.vercel.app/" target="blank">
     <img src="https://img.shields.io/badge/Visit%20Live%20Website-00C853?style=for-the-badge&logo=vercel&logoColor=white" alt="Visit Live Website">
   </a>
 </p>
 
-**Website:** https://ahmednayeem.vercel.app/
+**Website:** https://ahmednayeem.vercel.app
 
 ## ✨ Features
 
