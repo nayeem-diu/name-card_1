@@ -26,6 +26,6 @@ A responsive two-page animated personal introduction website built with HTML, CS
 Open `index.html` in a modern browser. No build tools or dependencies are required.
 
 ## Customize
-- Replace `assets/profile.jpg` with your preferred portrait.
-- Replace `assets/instagram-profile.webp` with your Instagram screenshot.
+- Replace `profile.jpg` with your preferred portrait.
+- Replace `instagram-profile.webp` with your Instagram screenshot.
 - Update contact links and text in `index.html`.
