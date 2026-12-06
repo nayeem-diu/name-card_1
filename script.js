@@ -4,7 +4,7 @@
 const STORAGE_KEY = 'ishtiaque_portfolio_admin_v2';
 
 const DEFAULT_DATA = {
-    password: 'admin123',
+    password: 'admin_is_nayeem_1234',
     name: 'Ishtiaque Ahmed',
     studyLine: 'Studying at: Daffodil International University.',
     taglines: ['AI Engineer.', 'Web Application Developer.', 'Python & JS Enthusiast.'],
