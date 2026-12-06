@@ -2,17 +2,6 @@
 
 A responsive two-page animated personal introduction website built with HTML, CSS and vanilla JavaScript.
 
-<h2 align="center">🚀 Live Demo</h2>
-
-<p align="center">
-  <a href="https://ahmednayeem.vercel.app/" target="blank">
-    <img
-      src="https://img.shields.io/badge/Visit%20Live%20Website-00C853?style=for-the-badge&logo=vercel&logoColor=white"
-      alt="Live Demo"
-    />
-  </a>
-</p>
-
 ## Features
 - Two animated panels: introduction and contact details
 - Profile photo in a circular frame
