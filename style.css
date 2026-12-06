@@ -820,3 +820,56 @@ body {
     font-weight: 600;
     cursor: pointer;
 }
+
+/* =========================================
+   MOBILE: full-screen card, no dark background
+   (360px, 390px-414px baselines)
+   ========================================= */
+@media (max-width: 430px) {
+    html {
+        background: #7ad65e;
+    }
+
+    body {
+        display: block;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: 0;
+        background: #7ad65e;
+    }
+
+    .card-wrapper {
+        max-width: none;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+    }
+
+    .card {
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .page {
+        padding-bottom: calc(124px + env(safe-area-inset-bottom, 0px));
+        overflow-y: auto;
+        overflow-x: hidden;
+        scrollbar-width: none;
+    }
+
+    .page::-webkit-scrollbar {
+        display: none;
+    }
+
+    .dots {
+        bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .nav-pill-btn {
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .insta-overlay {
+        inset: 10px;
+    }
+}
