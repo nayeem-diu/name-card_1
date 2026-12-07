@@ -5,12 +5,42 @@ A responsive, animated personal introduction and digital business card built wit
 ## 🌐 Live Website
 
 <p align="center">
-  <a href="https://ahmednayeem.vercel.app/" target="blank">
+  <a href="https://ahmednayeem.vercel.app/" target="_blank">
     <img src="https://img.shields.io/badge/Visit%20Live%20Website-00C853?style=for-the-badge&logo=vercel&logoColor=white" alt="Visit Live Website">
   </a>
 </p>
 
 **Website:** https://ahmednayeem.vercel.app
+
+
+<h2 align="center">📸 Website Screenshots</h2>
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="main.png"
+           alt="Main Page"
+           width="100%">
+      <br>
+      <b>Main Page</b>
+    </td>
+    <td align="center" width="33%">
+      <img src="contact.png"
+           alt="Contact Details Page"
+           width="100%">
+      <br>
+      <b>Contact Details Page</b>
+    </td>
+    <td align="center" width="33%">
+      <img src="adminportal.png"
+           alt="Admin Portal Page"
+           width="100%">
+      <br>
+      <b>Admin Portal Page</b>
+    </td>
+  </tr>
+</table>
+
 
 ## ✨ Features
 
@@ -66,9 +96,15 @@ You can also use the Admin Portal in the website to update supported content fro
 
 ```text
 project/
+│
 ├── index.html
 ├── style.css
 ├── script.js
+│
+├── main.webp
+├── contact.webp
+├── adminportal.webp
+│
 ├── my_Photo.jpg
 ├── instagram.jpg
 └── Ishtiaque_Ahmed_CV.pdf
@@ -78,16 +114,12 @@ Your actual filenames may differ. Keep the image and CV filenames/paths consiste
 
 ## 👤 Developer
 
-**Ishtiaque Ahmed**  
-Daffodil International University  
+**Ishtiaque Ahmed**
+
+Daffodil International University
+
 AI Engineer | Web Application Developer | Python & JavaScript Enthusiast
 
 - **GitHub:** https://github.com/nayeem-diu
 - **Telegram:** https://t.me/ahmed_nayeem
 - **Email:** info.ishtiaque@gmail.com
-
----
-
-<p align="center">
-  Made with ❤️ by Ishtiaque Ahmed
-</p>
