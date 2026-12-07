@@ -203,6 +203,18 @@
                         Download CV
                     </a>
                 </div>
+                <!-- Share (QR) Button -->
+                <div class="bio-share-wrap">
+                    <button type="button" class="bio-share-btn" id="shareBtn" title="Share (QR code)" aria-label="Share my website with QR code">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="18" cy="5" r="3"></circle>
+                            <circle cx="6" cy="12" r="3"></circle>
+                            <circle cx="18" cy="19" r="3"></circle>
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                        </svg>
+                    </button>
+                </div>
             </section>
 
         </div>
@@ -325,6 +337,12 @@
                 <input type="url" id="editGithub" class="admin-input" />
             </div>
 
+            <div class="admin-links-head">
+                <span>Additional Contact Links</span>
+                <button type="button" class="admin-add-btn" id="addLinkBtn" title="Add a new contact link" aria-label="Add a new contact link">+</button>
+            </div>
+            <div id="extraLinksList"></div>
+
             <div class="admin-field">
                 <label for="editAdminPass">Change Admin Password (optional)</label>
                 <input type="password" id="editAdminPass" class="admin-input" placeholder="Leave blank to keep current" />
@@ -335,6 +353,16 @@
                 <button type="button" class="admin-reset-btn" id="resetDefaultBtn">Reset Default</button>
             </div>
         </form>
+    </div>
+</div>
+
+<!-- ==================== QR SHARE MODAL ==================== -->
+<div class="qr-modal-backdrop" id="qrModal">
+    <div class="qr-modal" role="dialog" aria-label="Scan to open website">
+        <button class="qr-close-btn" id="closeQrBtn" aria-label="Close">&times;</button>
+        <h3>Scan to visit my website</h3>
+        <div class="qr-box" id="qrBox"></div>
+        <p class="qr-url">ahmednayeem.vercel.app</p>
     </div>
 </div>
 
