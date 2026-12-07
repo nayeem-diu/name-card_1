@@ -4,7 +4,7 @@
 const STORAGE_KEY = 'ishtiaque_portfolio_admin_v2';
 
 const DEFAULT_DATA = {
-    password: 'admin_is_nayeem_1234',
+    password: 'admin123',
     name: 'Ishtiaque Ahmed',
     studyLine: 'Studying at: Daffodil International University.',
     taglines: ['AI Engineer.', 'Web Application Developer.', 'Python & JS Enthusiast.'],
@@ -20,7 +20,8 @@ const DEFAULT_DATA = {
     profileImg: 'my_Photo.jpg',
     instaImg: 'instagram.jpg',
     cvDataUrl: '',
-    cvFileName: 'Ishtiaque_Ahmed_CV.pdf'
+    cvFileName: 'Ishtiaque_Ahmed_CV.pdf',
+    customLinks: []
 };
 
 function loadSiteData() {
@@ -97,6 +98,23 @@ function runTypewriter() {
     }
 }
 
+function renderCustomLinks(links = []) {
+    const list = document.getElementById('customLinksDisplay');
+    if (!list) return;
+    list.querySelectorAll('.custom-contact-link').forEach(node => node.remove());
+    links.forEach((link, index) => {
+        if (!link || !link.label || !link.url) return;
+        const a = document.createElement('a');
+        a.className = 'bio-pill-btn custom-contact-link';
+        a.textContent = link.label;
+        a.href = link.url;
+        a.target = /^https?:/i.test(link.url) ? '_blank' : '_self';
+        if (a.target === '_blank') a.rel = 'noopener';
+        a.dataset.customIndex = String(index);
+        list.appendChild(a);
+    });
+}
+
 function applySiteData(data) {
     const profileSrc = data.profileImg || 'my_Photo.jpg';
     const instaSrc = data.instaImg || 'instagram.jpg';
@@ -138,6 +156,7 @@ function applySiteData(data) {
         pillCv.setAttribute('download', 'Ishtiaque_Ahmed_CV.pdf');
     }
 
+    renderCustomLinks(data.customLinks || []);
     resetAndStartTypewriter(data.taglines);
 }
 
@@ -272,6 +291,7 @@ function populateAdminFields() {
     document.getElementById('editPhone').value = siteData.phone;
     document.getElementById('editGithub').value = siteData.github;
     document.getElementById('editAdminPass').value = '';
+    populateCustomLinksEditor();
 
     document.getElementById('uploadProfileInput').value = '';
     document.getElementById('uploadInstaInput').value = '';
@@ -348,6 +368,39 @@ document.getElementById('uploadCvInput').addEventListener('change', async (e) =>
     document.getElementById('cvFileStatus').textContent = `Ready: ${file.name}`;
 });
 
+// QR share dialog
+const shareQrModal = document.getElementById('shareQrModal');
+const openShareQrBtn = document.getElementById('openShareQrBtn');
+const closeShareQrBtn = document.getElementById('closeShareQrBtn');
+openShareQrBtn.addEventListener('click', () => {
+    const qrBox = document.getElementById('shareQrCode');
+    qrBox.innerHTML = '';
+    if (typeof QRCode === 'undefined') { alert('QR generator could not load. Please check your internet connection.'); return; }
+    new QRCode(qrBox, { text: 'https://ahmednayeem.vercel.app/', width: 220, height: 220, colorDark: '#101820', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.H });
+    shareQrModal.classList.add('open');
+    shareQrModal.setAttribute('aria-hidden', 'false');
+});
+function closeShareQr() { shareQrModal.classList.remove('open'); shareQrModal.setAttribute('aria-hidden', 'true'); }
+closeShareQrBtn.addEventListener('click', closeShareQr);
+shareQrModal.addEventListener('click', e => { if (e.target === shareQrModal) closeShareQr(); });
+
+// Admin: add and edit additional contact links
+const customLinksEditor = document.getElementById('customLinksEditor');
+const addCustomLinkBtn = document.getElementById('addCustomLinkBtn');
+function addCustomLinkRow(link = {}) {
+    const row = document.createElement('div');
+    row.className = 'custom-link-row';
+    const label = document.createElement('input'); label.type = 'text'; label.className = 'admin-input custom-link-label'; label.placeholder = 'Link name (e.g. LinkedIn)'; label.value = link.label || ''; label.required = true;
+    const url = document.createElement('input'); url.type = 'url'; url.className = 'admin-input custom-link-url'; url.placeholder = 'https://example.com'; url.value = link.url || ''; url.required = true;
+    const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'admin-remove-link-btn'; remove.textContent = '×'; remove.setAttribute('aria-label', 'Remove link'); remove.addEventListener('click', () => row.remove());
+    row.append(label, url, remove); customLinksEditor.appendChild(row);
+}
+function populateCustomLinksEditor() {
+    customLinksEditor.innerHTML = '';
+    (siteData.customLinks || []).forEach(link => addCustomLinkRow(link));
+}
+addCustomLinkBtn.addEventListener('click', () => addCustomLinkRow());
+
 adminDashboardForm.addEventListener('submit', (e) => {
     e.preventDefault();
 
@@ -369,7 +422,11 @@ adminDashboardForm.addEventListener('submit', (e) => {
         email: document.getElementById('editEmail').value.trim(),
         whatsapp: document.getElementById('editWhatsapp').value.trim(),
         phone: document.getElementById('editPhone').value.trim(),
-        github: document.getElementById('editGithub').value.trim()
+        github: document.getElementById('editGithub').value.trim(),
+        customLinks: Array.from(customLinksEditor.querySelectorAll('.custom-link-row')).map(row => ({
+            label: row.querySelector('.custom-link-label').value.trim(),
+            url: row.querySelector('.custom-link-url').value.trim()
+        })).filter(link => link.label && link.url)
     };
 
     const newPass = document.getElementById('editAdminPass').value.trim();
