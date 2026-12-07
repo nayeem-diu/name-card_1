@@ -138,14 +138,6 @@
                                 <path d="M22 2L15 22L11 13L2 9L22 2Z"/>
                             </svg>
                         </a>
-                        <!-- Instagram -->
-                        <a id="iconLinkInstagram" href="https://www.instagram.com/ishtiaque_nayeem" target="_blank" rel="noopener" class="bio-social-icon" aria-label="Instagram" title="Instagram">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="3" y="3" width="18" height="18" rx="5"/>
-                                <circle cx="12" cy="12" r="4"/>
-                                <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/>
-                            </svg>
-                        </a>
                         <!-- Gmail -->
                         <a id="iconLinkEmail" href="mailto:info.ishtiaque@gmail.com" class="bio-social-icon" aria-label="Gmail" title="Gmail">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -169,13 +161,9 @@
                 </div>
 
                 <!-- Centered White Capsule Pill Buttons -->
-                <div class="bio-pills-list">
+                <div class="bio-pills-list" id="bioPillsList">
                     <a class="bio-pill-btn" id="pillTelegram" href="https://t.me/ahmed_nayeem" target="_blank" rel="noopener">
                         Message me on Telegram
-                    </a>
-
-                    <a class="bio-pill-btn" id="pillInstagram" href="https://www.instagram.com/ishtiaque_nayeem" target="_blank" rel="noopener">
-                        Follow me on Instagram
                     </a>
 
                     <a class="bio-pill-btn" id="pillEmail" href="mailto:info.ishtiaque@gmail.com">
@@ -202,7 +190,13 @@
                         </svg>
                         Download CV
                     </a>
+                    <div id="customLinksDisplay" class="custom-links-display"></div>
                 </div>
+
+                <button type="button" class="share-card-btn" id="openShareQrBtn" aria-label="Share this introduction card" title="Share this card">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg>
+                    <span>Share my card</span>
+                </button>
             </section>
 
         </div>
@@ -330,6 +324,11 @@
                 <input type="password" id="editAdminPass" class="admin-input" placeholder="Leave blank to keep current" />
             </div>
 
+            <div class="admin-section-title">4. Custom Contact Links</div>
+            <p class="admin-hint">Add extra links such as LinkedIn, Portfolio, Instagram, or any website.</p>
+            <div id="customLinksEditor" class="custom-links-editor"></div>
+            <button type="button" class="admin-add-link-btn" id="addCustomLinkBtn"><span>+</span> Add Contact Link</button>
+
             <div class="admin-actions">
                 <button type="submit" class="admin-primary-btn">Save Changes</button>
                 <button type="button" class="admin-reset-btn" id="resetDefaultBtn">Reset Default</button>
@@ -338,6 +337,16 @@
     </div>
 </div>
 
+<div class="share-qr-backdrop" id="shareQrModal" aria-hidden="true">
+  <div class="share-qr-dialog" role="dialog" aria-modal="true" aria-labelledby="shareQrTitle">
+    <button type="button" class="share-qr-close" id="closeShareQrBtn" aria-label="Close QR code">&times;</button>
+    <h3 id="shareQrTitle">Scan to Visit My Card</h3>
+    <p>Scan this QR code to open my introduction website.</p>
+    <div id="shareQrCode" class="share-qr-code"></div>
+    <a href="https://ahmednayeem.vercel.app/" target="_blank" rel="noopener">ahmednayeem.vercel.app</a>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
